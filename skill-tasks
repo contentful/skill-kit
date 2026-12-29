@@ -1,0 +1,17 @@
+import { skill, type, terminal } from '@contentful/skill-kit';
+
+export default skill({
+  name: 'greet',
+  entry: 'ask',
+})
+  .step('ask', {
+    prompt: 'Ask the user for their name.',
+    response: type({ name: 'string' }),
+    next: 'welcome',
+  })
+  .step('welcome', {
+    prompt: ({ store }) => `Say hello to ${store.steps.ask.name}.`,
+    response: type({ message: 'string' }),
+    next: terminal,
+  })
+  .build();
