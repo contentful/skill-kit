@@ -1,0 +1,28 @@
+import { skill, type, terminal } from '@contentful/skill-kit';
+
+export default skill({
+  name: 'repo-doctor',
+  entry: 'diagnose',
+})
+  .step('diagnose', {
+    prompt: 'Inspect the repository. Report health checks for CI, linting, and test coverage.',
+    response: type({
+      checks: {
+        name: 'string',
+        status: "'pass' | 'fail'",
+        detail: 'string',
+      }[],
+    }),
+    next: [
+      { to: 'remediate', when: ({ response }) => response.checks.some((c) => c.status === 'fail') },
+      { to: 'report' },
+    ],
+  })
+  .step('remediate', {
+    /* fix failing checks */
+  })
+  .step('report', {
+    /* render results */
+    next: terminal,
+  })
+  .build();
