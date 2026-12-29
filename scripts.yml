@@ -1,0 +1,2 @@
+scripts/run topics                  # list all topics
+scripts/run topic auth              # load a specific topic -> plain text to stdout
